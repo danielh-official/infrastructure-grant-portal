@@ -7,10 +7,13 @@ final class Applications
 
     public function __construct(string $path)
     {
-        $this->db = new PDO('sqlite:' . $path, options: [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
+        $this->db = new PDO(
+            'sqlite:' . $path,
+            options: [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ],
+        );
         $this->db->exec('PRAGMA busy_timeout = 5000');
         $this->db->exec(
             'CREATE TABLE IF NOT EXISTS applications (
@@ -19,7 +22,7 @@ final class Applications
                 email TEXT NOT NULL,
                 summary TEXT NOT NULL,
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-            )'
+            )',
         );
     }
 
@@ -27,7 +30,7 @@ final class Applications
     {
         $statement = $this->db->prepare(
             'INSERT INTO applications (municipality, email, summary)
-             VALUES (:municipality, :email, :summary)'
+             VALUES (:municipality, :email, :summary)',
         );
         $statement->execute($values);
 

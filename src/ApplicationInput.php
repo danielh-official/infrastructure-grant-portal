@@ -11,11 +11,14 @@ final class ApplicationInput
         $values = [];
         $errors = [];
 
-        foreach ([
-            'municipality' => ['Enter your municipality.', 120],
-            'email' => ['Enter a contact email.', 254],
-            'summary' => ['Describe the proposed project.', 1500],
-        ] as $field => [$required, $limit]) {
+        foreach (
+            [
+                'municipality' => ['Enter your municipality.', 120],
+                'email' => ['Enter a contact email.', 254],
+                'summary' => ['Describe the proposed project.', 1500],
+            ]
+            as $field => [$required, $limit]
+        ) {
             $value = $input[$field] ?? '';
             $value = is_string($value) ? trim($value) : '';
             $values[$field] = $value;

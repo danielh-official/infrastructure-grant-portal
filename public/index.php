@@ -14,7 +14,7 @@ function jsonResponse(array $data, int $status = 200): never
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($data, JSON_THROW_ON_ERROR);
-    exit;
+    exit();
 }
 
 function applications(): Applications
@@ -49,7 +49,7 @@ if ($path === '/api/applications') {
     } catch (JsonException) {
         jsonResponse(['message' => 'Send a valid JSON object.'], 400);
     }
-    if (!$data instanceof stdClass) {
+    if (!($data instanceof stdClass)) {
         jsonResponse(['message' => 'Send a valid JSON object.'], 400);
     }
     $input = new ApplicationInput((array) $data);
@@ -81,7 +81,7 @@ if ($method === 'POST') {
     if (!$errors) {
         $_SESSION['reference'] = applications()->create($input->values);
         header('Location: /apply', true, 303);
-        exit;
+        exit();
     }
     http_response_code(422);
 }
