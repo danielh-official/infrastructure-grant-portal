@@ -5,12 +5,13 @@
   "scripts": {
     "test": "playwright test tests/portal.spec.js",
     "test:audit": "playwright test tests/accessibility.spec.js",
-    "format": "prettier --write \"**/*.{php,js,css}\"",
-    "format:check": "prettier --check \"**/*.{php,js,css}\""
+    "format": "prettier --write \"**/*.{php,js,css,twig}\"",
+    "format:check": "prettier --check \"**/*.{php,js,css,twig}\""
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
     "@prettier/plugin-php": "0.26.0",
+    "@zackad/prettier-plugin-twig": "0.18.1",
     "axe-core": "4.14.0",
     "prettier": "3.10.1"
   }

@@ -1,13 +1,9 @@
 <?php
 declare(strict_types=1);
 
+require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../src/Applications.php';
 require __DIR__ . '/../src/ApplicationInput.php';
-
-function escape(string $text): string
-{
-    return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
 
 function jsonResponse(array $data, int $status = 200): never
 {
@@ -86,4 +82,9 @@ if ($method === 'POST') {
     http_response_code(422);
 }
 
-require __DIR__ . '/../views/application.php';
+$twig = new Twig\Environment(new Twig\Loader\FilesystemLoader(__DIR__ . '/../views'), ['strict_variables' => true]);
+echo $twig->render('application.html.twig', [
+    'reference' => $reference === null ? null : (int) $reference,
+    'input' => $input,
+    'errors' => $errors,
+]);

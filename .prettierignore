@@ -1,5 +1,3 @@
 node_modules
 test-results
 package-lock.json
-# ponytail: plugin-php mangles HTML templates; no PHP formatter handles them well
-views/

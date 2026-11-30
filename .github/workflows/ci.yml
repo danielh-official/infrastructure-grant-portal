@@ -17,7 +17,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: find public src views -name '*.php' -exec php -l {} \;
+      - run: find public src -name '*.php' -exec php -l {} \;
+      - run: composer install --no-interaction --no-progress
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
