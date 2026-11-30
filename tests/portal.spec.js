@@ -45,11 +45,13 @@ test('validates on the server and preserves input without JavaScript', async ({ 
 test('the JSON API returns useful validation and protocol errors', async ({ request }) => {
     const invalid = await request.post('/api/applications', { data: { email: 'bad' } });
     expect(invalid.status()).toBe(422);
-    expect(await invalid.json()).toEqual({ errors: {
-        municipality: 'Enter your municipality.',
-        email: 'Enter an email in the format name@example.org.',
-        summary: 'Describe the proposed project.',
-    } });
+    expect(await invalid.json()).toEqual({
+        errors: {
+            municipality: 'Enter your municipality.',
+            email: 'Enter an email in the format name@example.org.',
+            summary: 'Describe the proposed project.',
+        },
+    });
     for (const data of ['{', '[]', 'null']) {
         const response = await request.post('/api/applications', {
             headers: { 'Content-Type': 'application/json' },
