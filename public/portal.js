@@ -29,6 +29,7 @@ form.addEventListener('submit', async (event) => {
             for (const element of form.querySelectorAll('[data-error]')) {
                 element.textContent = errors[element.dataset.error] ?? '';
             }
+            [...form.elements].find(field => errors[field.name])?.focus();
             return;
         }
 
