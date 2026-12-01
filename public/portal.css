@@ -194,6 +194,15 @@ footer {
     height: 1px;
     overflow: hidden;
 }
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    padding: 0.75rem 1rem;
+    background: white;
+}
 
 button.help-trigger {
     color: white;
