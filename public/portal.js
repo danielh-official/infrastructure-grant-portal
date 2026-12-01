@@ -15,6 +15,7 @@ form.addEventListener('submit', async (event) => {
     requestError.hidden = true;
     for (const element of form.querySelectorAll('[data-error]')) {
         element.textContent = '';
+        form.elements[element.dataset.error].removeAttribute('aria-invalid');
     }
 
     submit.disabled = true;
@@ -27,7 +28,9 @@ form.addEventListener('submit', async (event) => {
         if (response.status === 422) {
             const { errors } = await response.json();
             for (const element of form.querySelectorAll('[data-error]')) {
-                element.textContent = errors[element.dataset.error] ?? '';
+                const message = errors[element.dataset.error];
+                element.textContent = message ?? '';
+                if (message) form.elements[element.dataset.error].setAttribute('aria-invalid', 'true');
             }
             [...form.elements].find((field) => errors[field.name])?.focus();
             return;
