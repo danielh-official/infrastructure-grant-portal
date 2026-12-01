@@ -50,6 +50,7 @@
                                 id="municipality"
                                 name="municipality"
                                 aria-describedby="municipality-error"
+                                {{ errors.municipality is defined ? 'aria-invalid="true"' }}
                                 value="{{ input.values.municipality }}"
                             />
                             <p class="error" id="municipality-error" data-error="municipality">
@@ -64,6 +65,7 @@
                                 name="email"
                                 autocomplete="email"
                                 aria-describedby="email-error"
+                                {{ errors.email is defined ? 'aria-invalid="true"' }}
                                 value="{{ input.values.email }}"
                             />
                             <p class="error" id="email-error" data-error="email">
@@ -80,6 +82,7 @@
                                 name="summary"
                                 rows="5"
                                 aria-describedby="summary-hint summary-error"
+                                {{ errors.summary is defined ? 'aria-invalid="true"' }}
                             >
                                 {{- input.values.summary -}}
                             </textarea>
