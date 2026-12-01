@@ -136,7 +136,7 @@ test.describe('A-02 JavaScript path', () => {
 test.describe('A-02 native form path', () => {
     test.use({ javaScriptEnabled: false });
 
-    // ponytail: without JS, focus can't move, so the reloaded title is what a screen reader hears first.
+    // ponytail: the reloaded title is what every screen reader hears first; autofocus on the first invalid field is a valid extra, not checked here.
     test('the reloaded page title signals the error', async ({ page }) => {
         await submitPartlyInvalid(page);
         await expect(page).toHaveTitle(/^Error/i);
