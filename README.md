@@ -4,9 +4,10 @@ A mock municipal funding application for the I-Bank technical interview. Use it 
 
 ## Run it
 
-Requires PHP 8.3 or newer with PDO SQLite and mbstring. From the project directory:
+Requires PHP 8.3 or newer with PDO SQLite and mbstring, and Composer. From the project directory:
 
 ```sh
+composer install
 php -S 127.0.0.1:8000 -t public
 ```
 
@@ -43,5 +44,17 @@ npm run test:audit
 ```
 
 The functional suite exercises DB persistence, native form fallback, and API errors. The audit suite contains deliberately failing acceptance checks. It uses axe-core plus direct Playwright checks for keyboard and focus behavior. Record screen reader observations manually. The test runner serves the app on port 8319 with an isolated database. GitHub Actions runs the functional checks on both branches and also runs the audit checks on the remediation branch and pull requests.
+
+## Formatting
+
+Prettier formats the PHP, JavaScript, CSS, and Twig files. Run `npm run format` to fix files or `npm run format:check` to only report.
+
+An optional pre-commit hook runs the check for you. It uses [Whisky](https://github.com/ProjektGopher/whisky), configured in `whisky.json`. To turn it on in your clone:
+
+```sh
+vendor/bin/whisky install
+```
+
+When staged code isn't formatted, the hook reformats it and stops the commit. Review the changes, `git add` them, and commit again. Run `vendor/bin/whisky skip-once` to skip the next hook, or `vendor/bin/whisky uninstall` to turn it off.
 
 The current slice covers web application remediation and release checks. A later exercise can add an Office/Acrobat document findings ticket.

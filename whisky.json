@@ -1,0 +1,8 @@
+{
+    "disabled": [],
+    "hooks": {
+        "pre-commit": [
+            "npm run format:check --silent || (npm run format --silent > /dev/null && echo 'Prettier reformatted files. Review them, git add, and commit again.' && exit 1)"
+        ]
+    }
+}
