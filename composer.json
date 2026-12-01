@@ -1,5 +1,8 @@
 {
     "require": {
         "twig/twig": "^3"
+    },
+    "require-dev": {
+        "projektgopher/whisky": "^0.7.4"
     }
 }
