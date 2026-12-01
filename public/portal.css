@@ -194,3 +194,8 @@ footer {
     height: 1px;
     overflow: hidden;
 }
+
+button.help-trigger {
+    color:white;
+    text-decoration:none;
+}
